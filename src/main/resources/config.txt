@@ -1,0 +1,38 @@
+{
+  "relay_rules": [
+    // 规则 1: 从 5000 接收 -> 转发为点播到 5001
+    {
+      "source_type": "unicast",          // 接收类型：点播
+      "source_port": 5000,               // 接收端口：5000
+      "forward_type": "unicast",         // 转发类型：点播
+      "forward_address": "127.0.0.1",    // 转发地址：本地回环
+      "forward_port": 5001,              // 转发端口：5001
+      "source_network_interface": "",    // 接收网卡：空（监听所有）
+      "source_bind_address": "",         // 接收绑定地址：空（监听所有）
+      "forward_network_interface": ""    // 转发网卡：空（使用默认）
+    },
+    // 规则 2: 从 5000 接收 -> 转发为组播到 224.1.1.1:5002
+    {
+      "source_type": "unicast",          // 接收类型：点播
+      "source_port": 5000,               // 接收端口：5000 (与规则 1 相同)
+      "forward_type": "multicast",       // 转发类型：组播
+      "forward_address": "224.1.1.1",    // 转发地址：组播地址
+      "forward_port": 5002,              // 转发端口：5002
+      "forward_multicast_group": "224.1.1.1", // 转发组播组：与 forward_address 相同
+      "source_network_interface": "",    // 接收网卡：空（监听所有）
+      "source_bind_address": "",         // 接收绑定地址：空（监听所有）
+      "forward_network_interface": "以太网" // 转发网卡：指定存在的网卡名 (请替换为你的实际网卡名)
+    },
+    // 规则 3: 从 5000 接收 -> 转发为广播到 255.255.255.255:5003
+    {
+      "source_type": "unicast",          // 接收类型：点播
+      "source_port": 5000,               // 接收端口：5000 (与规则 1, 2 相同)
+      "forward_type": "broadcast",       // 转发类型：广播
+      "forward_address": "255.255.255.255", // 转发地址：广播地址
+      "forward_port": 5003,              // 转发端口：5003
+      "source_network_interface": "",    // 接收网卡：空（监听所有）
+      "source_bind_address": "",         // 接收绑定地址：空（监听所有）
+      "forward_network_interface": "以太网" // 转发网卡：指定存在的网卡名 (请替换为你的实际网卡名)
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="UdpRelayController">
+    <children>
+        <!-- 控制按钮区域 -->
+        <HBox alignment="CENTER_LEFT" spacing="10.0" VBox.vgrow="NEVER">
+            <children>
+                <Button fx:id="startButton" mnemonicParsing="false" text="Start" />
+                <Button fx:id="stopButton" mnemonicParsing="false" text="Stop" />
+                <Button fx:id="loadConfigButton" mnemonicParsing="false" text="Load Config" />
+                <Button fx:id="saveConfigButton" mnemonicParsing="false" text="Save Config" />
+                <Button fx:id="addRuleButton" mnemonicParsing="false" text="Add Rule" />
+                <Button fx:id="removeRuleButton" mnemonicParsing="false" text="Remove Rule" />
+            </children>
+            <VBox.margin>
+                <Insets bottom="10.0" />
+            </VBox.margin>
+        </HBox>
+
+        <!-- 使用 SplitPane 分割配置和日志区域 -->
+        <SplitPane VBox.vgrow="ALWAYS" orientation="HORIZONTAL">
+            <items>
+                <!-- 配置规则区域 -->
+                <VBox SplitPane.resizableWithParent="true">
+                    <children>
+                        <Label text="配置规则:" />
+                        <TableView fx:id="configTable" VBox.vgrow="ALWAYS" prefHeight="200.0">
+                            <columns>
+                                <TableColumn fx:id="sourceTypeCol" text="源类型" prefWidth="80.0" editable="true" />
+                                <TableColumn fx:id="sourcePortCol" text="源端口" prefWidth="80.0" editable="true" />
+                                <TableColumn fx:id="multicastGroupCol" text="源组播组" prefWidth="100.0" editable="true" />
+                                <TableColumn fx:id="sourceNetworkInterfaceCol" text="源网卡" prefWidth="100.0" editable="true" />
+                                <TableColumn fx:id="sourceBindAddressCol" text="源绑定地址" prefWidth="120.0" editable="true" />
+                                <TableColumn fx:id="forwardTypeCol" text="转发类型" prefWidth="80.0" editable="true" />
+                                <TableColumn fx:id="forwardAddressCol" text="转发地址" prefWidth="120.0" editable="true" />
+                                <TableColumn fx:id="forwardPortCol" text="转发端口" prefWidth="80.0" editable="true" />
+                                <TableColumn fx:id="forwardMulticastGroupCol" text="转发组播组" prefWidth="120.0" editable="true" />
+                                <TableColumn fx:id="forwardNetworkInterfaceCol" text="转发网卡" prefWidth="100.0" editable="true" />
+                            </columns>
+                        </TableView>
+                    </children>
+                </VBox>
+
+                <!-- 日志区域 -->
+                <VBox SplitPane.resizableWithParent="true">
+                    <children>
+                        <Label text="日志:" />
+                        <!-- 为 ScrollPane 设置 minHeight，使其初始高度不低于配置区域 -->
+                        <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" minHeight="200.0"> <!-- 添加 minHeight -->
+                            <content>
+                                <TextArea fx:id="logArea" editable="false" wrapText="true" />
+                            </content>
+                        </ScrollPane>
+                    </children>
+                </VBox>
+            </items>
+        </SplitPane>
+    </children>
+</VBox>

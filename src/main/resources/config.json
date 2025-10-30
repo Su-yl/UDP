@@ -1,0 +1,87 @@
+{
+  "relay_rules": [
+    {
+      "source_type": "unicast",
+      "source_port": 1111,
+      "forward_type": "multicast",
+      "forward_address": "224.1.1.99",
+      "forward_port": 1112,
+      "source_network_interface": "",
+      "source_bind_address": "",
+      "forward_network_interface": ""
+    },
+    {
+      "source_type": "unicast",
+      "source_port": 1113,
+      "forward_type": "unicast",
+      "forward_address": "192.168.1.101",
+      "forward_port": 1114,
+      "source_network_interface": "",
+      "source_bind_address": "",
+      "forward_network_interface": ""
+    },
+    {
+      "source_type": "multicast",
+      "source_port": 1115,
+      "multicast_group": "FF02::1:3",
+      "source_network_interface": "wlan2",
+      "source_bind_address": "",
+      "forward_type": "unicast",
+      "forward_address": "192.168.1.101",
+      "forward_port": 1116,
+      "forward_network_interface": "wlan2"
+    },
+    {
+      "source_type": "multicast",
+      "source_port": 1117,
+      "multicast_group": "224.1.1.99",
+      "source_network_interface": "wlan2",
+      "source_bind_address": "",
+      "forward_type": "unicast",
+      "forward_address": "192.168.1.101",
+      "forward_port": 1118,
+      "forward_network_interface": "wlan2"
+    },
+    {
+      "source_type": "unicast",
+      "source_port": 1119,
+      "source_network_interface": "",
+      "source_bind_address": "",
+      "forward_type": "broadcast",
+      "forward_address": "255.255.255.255",
+      "forward_port": 1120,
+      "forward_network_interface": "wlan2"
+    },
+    {
+      "source_type": "broadcast",
+      "source_port": 1121,
+      "source_network_interface": "wlan2",
+      "source_bind_address": "",
+      "forward_type": "unicast",
+      "forward_address": "192.168.1.101",
+      "forward_port": 1122,
+      "forward_network_interface": "wlan2"
+    },
+    {
+      "source_type": "broadcast",
+      "source_port": 1123,
+      "source_network_interface": "wlan2",
+      "source_bind_address": "",
+      "forward_type": "multicast",
+      "forward_address": "224.1.1.99",
+      "forward_port": 1124,
+      "forward_network_interface": "wlan2"
+    },
+    {
+      "source_type": "multicast",
+      "source_port": 1125,
+      "multicast_group": "224.1.1.99",
+      "source_network_interface": "wlan2",
+      "source_bind_address": "",
+      "forward_type": "broadcast",
+      "forward_address": "255.255.255.255",
+      "forward_port": 1126,
+      "forward_network_interface": "wlan2"
+    }
+  ]
+}
